@@ -1,0 +1,63 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "es"
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Fecha", name: "date", widget: "datetime" }
+      - { label: "Imagen de portada", name: "thumbnail", widget: "image", required: false }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+      - { label: "Categoría", name: "category", widget: "select", options: ["Derecho", "Real Estate", "Inversión", "Consultoría"] }
+
+  - name: "propiedades"
+    label: "Propiedades"
+    folder: "_propiedades"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Precio (USD)", name: "precio", widget: "number" }
+      - { label: "Ubicación", name: "ubicacion", widget: "string" }
+      - { label: "Tipo", name: "tipo", widget: "select", options: ["Apartamento", "Casa", "Solar", "Local comercial", "Villa"] }
+      - { label: "Descripción", name: "body", widget: "markdown" }
+      - { label: "Imágenes", name: "images", widget: "list", field: { label: "Imagen", name: "image", widget: "image" } }
+      - { label: "Disponible", name: "disponible", widget: "boolean", default: true }
+
+  - name: "servicios"
+    label: "Servicios"
+    folder: "_servicios"
+    create: false
+    files:
+      - label: "Revisión de contratos"
+        name: "contratos"
+        file: "_servicios/contratos.md"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descripción", name: "body", widget: "markdown" }
+          - { label: "Precio desde (RD$)", name: "precio", widget: "number" }
+      - label: "Due diligence"
+        name: "due-diligence"
+        file: "_servicios/due-diligence.md"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descripción", name: "body", widget: "markdown" }
+          - { label: "Precio desde (RD$)", name: "precio", widget: "number" }
+      - label: "Consultoría para inversores"
+        name: "consultoria"
+        file: "_servicios/consultoria.md"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descripción", name: "body", widget: "markdown" }
+          - { label: "Precio desde (RD$)", name: "precio", widget: "number" }
