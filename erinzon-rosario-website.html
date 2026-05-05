@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erinzon Rosario — Legal & Real Estate Advisory</title>
+  <meta name="description" content="Asesoría legal e inmobiliaria en República Dominicana. Legal and real estate advisory in the Dominican Republic." />
+  <meta property="og:title" content="Erinzon Rosario — Legal & Real Estate Advisory" />
+  <meta property="og:description" content="Estudiante de derecho en etapa terminal con experiencia en real estate en Puerto Plata, RD." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f6f3;
+      --text: #1a1a1a;
+      --text2: #6b6b6b;
+      --text3: #9b9b9b;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.2);
+      --accent: #1a1a1a;
+      --green: #25D366;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --bg2: #1c1c1a;
+        --text: #f0ede8;
+        --text2: #9b9993;
+        --text3: #666460;
+        --border: rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.2);
+        --accent: #f0ede8;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 2.5rem; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-group { display: flex; gap: 5px; margin-left: 6px; }
+    .lang-btn { cursor: pointer; background: none; border: 0.5px solid var(--border2); border-radius: 20px; padding: 4px 13px; font-size: 11px; font-weight: 500; color: var(--text2); transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+    .lang-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 5rem 2.5rem; border-bottom: 0.5px solid var(--border); align-items: center; min-height: 88vh; }
+    .hero-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.25rem; }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 400; line-height: 1.12; margin-bottom: 1.5rem; }
+    .hero-name em { font-style: italic; }
+    .hero-desc { font-size: 15px; color: var(--text2); line-height: 1.75; margin-bottom: 2.5rem; max-width: 400px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-wa { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; border: none; padding: 11px 24px; border-radius: 5px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; text-decoration: none; transition: opacity 0.2s; }
+    .btn-wa:hover { opacity: 0.88; }
+    .btn-outline { background: none; color: var(--text); border: 0.5px solid var(--border2); padding: 11px 24px; border-radius: 5px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; text-decoration: none; transition: background 0.2s; }
+    .btn-outline:hover { background: var(--bg2); }
+    .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hcard { background: var(--bg2); border-radius: 10px; padding: 1.4rem; border: 0.5px solid var(--border); transition: transform 0.2s; }
+    .hcard:hover { transform: translateY(-2px); }
+    .hcard-icon { font-size: 18px; margin-bottom: 10px; }
+    .hcard-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+    .hcard-sub { font-size: 11px; color: var(--text2); line-height: 1.55; }
+
+    /* SECTIONS */
+    section { padding: 4rem 2.5rem; border-bottom: 0.5px solid var(--border); }
+    .section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text3); margin-bottom: 2.5rem; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .srv { padding: 2rem 1.75rem; border-right: 0.5px solid var(--border); }
+    .srv:last-child { border-right: none; }
+    .srv-num { font-size: 10px; color: var(--text3); margin-bottom: 1rem; letter-spacing: 0.08em; }
+    .srv-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; margin-bottom: 0.75rem; }
+    .srv-desc { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
+    .about-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; line-height: 1.25; margin-bottom: 1.5rem; }
+    .about-p { font-size: 14px; color: var(--text2); line-height: 1.85; margin-bottom: 1rem; }
+    .badges { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-size: 10px; font-weight: 500; padding: 4px 12px; border-radius: 20px; background: var(--bg2); color: var(--text2); border: 0.5px solid var(--border); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .stat { border-top: 0.5px solid var(--border2); padding-top: 1rem; }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; line-height: 1; margin-bottom: 4px; }
+    .stat-l { font-size: 11px; color: var(--text2); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; line-height: 1.25; margin-bottom: 1rem; }
+    .contact-sub { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 1.75rem; }
+    .clink { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); text-decoration: none; margin-bottom: 12px; transition: color 0.2s; }
+    .clink:hover { color: var(--text); }
+    .clink-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--bg2); border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 5px; }
+    .form-row input,
+    .form-row select,
+    .form-row textarea { width: 100%; background: var(--bg2); border: 0.5px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: border-color 0.2s; }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus { border-color: var(--border2); }
+    .form-row textarea { resize: vertical; min-height: 90px; }
+    .btn-submit { width: 100%; background: var(--text); color: var(--bg); border: none; padding: 12px; border-radius: 5px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 4px; transition: opacity 0.2s; }
+    .btn-submit:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 11px; color: var(--text3); }
+    .footer-links { display: flex; gap: 1.25rem; }
+    .footer-links a { font-size: 11px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text2); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.25rem; min-height: auto; }
+      .hero-name { font-size: 34px; }
+      .hero-cards { grid-template-columns: 1fr 1fr; }
+      section { padding: 3rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .srv { border-right: none; border-bottom: 0.5px solid var(--border); }
+      .srv:last-child { border-bottom: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Erinzon Rosario</div>
+    <div class="nav-links">
+      <a href="#servicios" id="nav-s">Servicios</a>
+      <a href="#sobre-mi" id="nav-a">Sobre mí</a>
+      <a href="#contacto" id="nav-c">Contacto</a>
+      <div class="lang-group">
+        <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="hero-eyebrow" id="eyebrow">Legal · Real Estate · Consultoría</p>
+      <h1 class="hero-name" id="hero-h">Asesoría legal<br>e inmobiliaria<br><em>para el mundo.</em></h1>
+      <p class="hero-desc" id="hero-d">Estudiante de derecho en etapa terminal con experiencia en real estate en Puerto Plata, República Dominicana. Ayudo a clientes locales e internacionales a invertir y crecer con seguridad jurídica.</p>
+      <div class="hero-cta">
+        <a class="btn-wa" href="https://wa.me/18094056634" target="_blank" id="cta-wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span id="wa-label">WhatsApp</span>
+        </a>
+        <a class="btn-outline" href="#servicios" id="cta2">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard">
+        <div class="hcard-icon">⚖️</div>
+        <div class="hcard-title" id="h1t">Derecho dominicano</div>
+        <div class="hcard-sub" id="h1s">Contratos, arrendamientos y asesoría legal</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🏠</div>
+        <div class="hcard-title" id="h2t">Real Estate RD</div>
+        <div class="hcard-sub" id="h2s">Inversión, due diligence y compraventa</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🌐</div>
+        <div class="hcard-title" id="h3t">Clientes globales</div>
+        <div class="hcard-sub" id="h3s">Servicios en español e inglés</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">📋</div>
+        <div class="hcard-title" id="h4t">Consultoría</div>
+        <div class="hcard-sub" id="h4s">Estrategia legal para emprendedores</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="servicios">
+    <p class="section-eyebrow" id="s-ey">Servicios</p>
+    <div class="services-grid">
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <div class="srv-title" id="s1t">Revisión de contratos</div>
+        <div class="srv-desc" id="s1d">Contratos de arrendamiento, compraventa y acuerdos comerciales bajo la ley dominicana. Identifico riesgos y protejo tus intereses antes de firmar.</div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <div class="srv-title" id="s2t">Due diligence inmobiliario</div>
+        <div class="srv-desc" id="s2d">Verificación legal de propiedades, títulos y estado registral antes de invertir en República Dominicana. Evita sorpresas costosas.</div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03</div>
+        <div class="srv-title" id="s3t">Consultoría para inversores</div>
+        <div class="srv-desc" id="s3d">Acompañamiento integral para extranjeros que desean invertir en RD. Desde la búsqueda de propiedad hasta el cierre legal del negocio.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="sobre-mi">
+    <div class="about-grid">
+      <div>
+        <p class="section-eyebrow" id="a-ey">Sobre mí</p>
+        <h2 class="about-title" id="a-title">Derecho, propiedad<br>y estrategia — juntos.</h2>
+        <p class="about-p" id="a-p1">Soy Erinzon Rosario, profesional dominicano en etapa final de mi carrera de derecho, con experiencia práctica en el sector inmobiliario en Puerto Plata. Combino conocimiento jurídico con visión de negocios para servir a clientes locales e internacionales.</p>
+        <p class="about-p" id="a-p2">Mi enfoque es claro: entender tu situación, identificar los riesgos legales y darte soluciones concretas — no tecnicismos. Trabajo en español e inglés para que la barrera del idioma nunca sea un obstáculo.</p>
+        <div class="badges">
+          <span class="badge">Derecho civil</span>
+          <span class="badge">Real estate</span>
+          <span class="badge">Contratos</span>
+          <span class="badge">Inversión extranjera</span>
+          <span class="badge">Puerto Plata, RD</span>
+          <span class="badge">Bilingüe ES/EN</span>
+        </div>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-n">PP</div>
+            <div class="stat-l" id="st1">Puerto Plata, RD</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">2</div>
+            <div class="stat-l" id="st2">Idiomas de trabajo</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">100%</div>
+            <div class="stat-l" id="st3">Enfoque en resultados</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">∞</div>
+            <div class="stat-l" id="st4">Clientes internacionales bienvenidos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow" id="c-ey">Contacto</p>
+        <h2 class="contact-title" id="c-title">¿Tienes un proyecto<br>en mente?</h2>
+        <p class="contact-sub" id="c-sub">Agenda una consulta inicial. Cuéntame tu situación y te digo cómo puedo ayudarte — sin compromiso.</p>
+        <a class="clink" href="mailto:erinzonrosario@gmail.com">
+          <div class="clink-icon">✉</div>
+          erinzonrosario@gmail.com
+        </a>
+        <a class="clink" href="tel:+18094056634">
+          <div class="clink-icon">📞</div>
+          +1 809-405-6634
+        </a>
+        <a class="clink" href="https://wa.me/18094056634" target="_blank">
+          <div class="clink-icon">💬</div>
+          WhatsApp: +1 809-405-6634
+        </a>
+        <div class="clink">
+          <div class="clink-icon">📍</div>
+          <span id="c-loc">Puerto Plata, República Dominicana</span>
+        </div>
+      </div>
+      <div>
+        <div class="form-row">
+          <label id="fl1">Nombre</label>
+          <input type="text" id="f-name" placeholder="Tu nombre completo" />
+        </div>
+        <div class="form-row">
+          <label id="fl2">Correo electrónico</label>
+          <input type="email" id="f-email" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="form-row">
+          <label id="fl3">Servicio de interés</label>
+          <select id="f-service">
+            <option id="op1">Revisión de contrato</option>
+            <option id="op2">Due diligence inmobiliario</option>
+            <option id="op3">Consultoría para inversores</option>
+            <option id="op4">Otro</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label id="fl4">Mensaje</label>
+          <textarea id="f-msg" placeholder="Cuéntame brevemente tu situación..."></textarea>
+        </div>
+        <button class="btn-submit" id="f-btn" onclick="submitForm()">Enviar mensaje</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-copy" id="f-copy">© 2026 Erinzon Rosario · Puerto Plata, República Dominicana</div>
+    <div class="footer-links">
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://wa.me/18094056634" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+
+  <script>
+    const T = {
+      es: {
+        navS:'Servicios', navA:'Sobre mí', navC:'Contacto',
+        eyebrow:'Legal · Real Estate · Consultoría',
+        heroH:'Asesoría legal<br>e inmobiliaria<br><em>para el mundo.</em>',
+        heroD:'Estudiante de derecho en etapa terminal con experiencia en real estate en Puerto Plata, República Dominicana. Ayudo a clientes locales e internacionales a invertir y crecer con seguridad jurídica.',
+        waLabel:'WhatsApp', cta2:'Ver servicios',
+        h1t:'Derecho dominicano', h1s:'Contratos, arrendamientos y asesoría legal',
+        h2t:'Real Estate RD', h2s:'Inversión, due diligence y compraventa',
+        h3t:'Clientes globales', h3s:'Servicios en español e inglés',
+        h4t:'Consultoría', h4s:'Estrategia legal para emprendedores',
+        sEy:'Servicios',
+        s1t:'Revisión de contratos', s1d:'Contratos de arrendamiento, compraventa y acuerdos comerciales bajo la ley dominicana. Identifico riesgos y protejo tus intereses antes de firmar.',
+        s2t:'Due diligence inmobiliario', s2d:'Verificación legal de propiedades, títulos y estado registral antes de invertir en República Dominicana. Evita sorpresas costosas.',
+        s3t:'Consultoría para inversores', s3d:'Acompañamiento integral para extranjeros que desean invertir en RD. Desde la búsqueda de propiedad hasta el cierre legal del negocio.',
+        aEy:'Sobre mí', aTitle:'Derecho, propiedad<br>y estrategia — juntos.',
+        aP1:'Soy Erinzon Rosario, profesional dominicano en etapa final de mi carrera de derecho, con experiencia práctica en el sector inmobiliario en Puerto Plata. Combino conocimiento jurídico con visión de negocios para servir a clientes locales e internacionales.',
+        aP2:'Mi enfoque es claro: entender tu situación, identificar los riesgos legales y darte soluciones concretas — no tecnicismos. Trabajo en español e inglés para que la barrera del idioma nunca sea un obstáculo.',
+        st1:'Puerto Plata, RD', st2:'Idiomas de trabajo', st3:'Enfoque en resultados', st4:'Clientes internacionales bienvenidos',
+        cEy:'Contacto', cTitle:'¿Tienes un proyecto<br>en mente?',
+        cSub:'Agenda una consulta inicial. Cuéntame tu situación y te digo cómo puedo ayudarte — sin compromiso.',
+        cLoc:'Puerto Plata, República Dominicana',
+        fl1:'Nombre', fl2:'Correo electrónico', fl3:'Servicio de interés', fl4:'Mensaje',
+        op1:'Revisión de contrato', op2:'Due diligence inmobiliario', op3:'Consultoría para inversores', op4:'Otro',
+        fBtn:'Enviar mensaje',
+        fCopy:'© 2026 Erinzon Rosario · Puerto Plata, República Dominicana',
+        fName:'Tu nombre completo', fEmail:'correo@ejemplo.com', fMsg:'Cuéntame brevemente tu situación...'
+      },
+      en: {
+        navS:'Services', navA:'About', navC:'Contact',
+        eyebrow:'Legal · Real Estate · Consulting',
+        heroH:'Legal and real estate<br>advisory<br><em>for the world.</em>',
+        heroD:'Final-year law student with hands-on real estate experience in Puerto Plata, Dominican Republic. I help local and international clients invest and grow with legal confidence.',
+        waLabel:'WhatsApp', cta2:'View services',
+        h1t:'Dominican law', h1s:'Contracts, leases, and legal advisory',
+        h2t:'Real Estate DR', h2s:'Investment, due diligence, and transactions',
+        h3t:'Global clients', h3s:'Services in Spanish and English',
+        h4t:'Consulting', h4s:'Legal strategy for entrepreneurs',
+        sEy:'Services',
+        s1t:'Contract review', s1d:'Lease agreements, purchase contracts, and commercial deals under Dominican law. I identify risks and protect your interests before you sign.',
+        s2t:'Real estate due diligence', s2d:'Legal verification of properties, titles, and registry status before you invest in the Dominican Republic. Avoid costly surprises.',
+        s3t:'Investor consulting', s3d:'Full-service guidance for foreigners seeking to invest in DR. From property search to legal closing.',
+        aEy:'About', aTitle:'Law, property,<br>and strategy — together.',
+        aP1:'I am Erinzon Rosario, a Dominican professional in the final stage of my law degree, with practical experience in the real estate sector in Puerto Plata. I combine legal knowledge with business insight to serve local and international clients.',
+        aP2:'My approach is straightforward: understand your situation, identify legal risks, and give you concrete solutions — not jargon. I work in Spanish and English so language is never a barrier.',
+        st1:'Puerto Plata, DR', st2:'Working languages', st3:'Results-focused', st4:'International clients welcome',
+        cEy:'Contact', cTitle:'Have a project<br>in mind?',
+        cSub:'Book a free initial consultation. Tell me your situation and I will show you how I can help — no commitment required.',
+        cLoc:'Puerto Plata, Dominican Republic',
+        fl1:'Name', fl2:'Email address', fl3:'Service of interest', fl4:'Message',
+        op1:'Contract review', op2:'Real estate due diligence', op3:'Investor consulting', op4:'Other',
+        fBtn:'Send message',
+        fCopy:'© 2026 Erinzon Rosario · Puerto Plata, Dominican Republic',
+        fName:'Your full name', fEmail:'email@example.com', fMsg:'Tell me briefly about your situation...'
+      }
+    };
+
+    function setLang(lang) {
+      const d = T[lang];
+      document.getElementById('btn-es').classList.toggle('active', lang==='es');
+      document.getElementById('btn-en').classList.toggle('active', lang==='en');
+      document.documentElement.lang = lang;
+      const map = {
+        'nav-s':'navS','nav-a':'navA','nav-c':'navC',
+        'eyebrow':'eyebrow','hero-d':'heroD','wa-label':'waLabel','cta2':'cta2',
+        'h1t':'h1t','h1s':'h1s','h2t':'h2t','h2s':'h2s','h3t':'h3t','h3s':'h3s','h4t':'h4t','h4s':'h4s',
+        's-ey':'sEy','s1t':'s1t','s1d':'s1d','s2t':'s2t','s2d':'s2d','s3t':'s3t','s3d':'s3d',
+        'a-ey':'aEy','a-p1':'aP1','a-p2':'aP2',
+        'st1':'st1','st2':'st2','st3':'st3','st4':'st4',
+        'c-ey':'cEy','c-sub':'cSub','c-loc':'cLoc',
+        'fl1':'fl1','fl2':'fl2','fl3':'fl3','fl4':'fl4',
+        'op1':'op1','op2':'op2','op3':'op3','op4':'op4',
+        'f-btn':'fBtn','f-copy':'fCopy'
+      };
+      for (const [id, key] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = d[key];
+      }
+      document.getElementById('hero-h').innerHTML = d.heroH;
+      document.getElementById('a-title').innerHTML = d.aTitle;
+      document.getElementById('c-title').innerHTML = d.cTitle;
+      document.getElementById('f-name').placeholder = d.fName;
+      document.getElementById('f-email').placeholder = d.fEmail;
+      document.getElementById('f-msg').placeholder = d.fMsg;
+    }
+
+    function submitForm() {
+      const name = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const msg = document.getElementById('f-msg').value.trim();
+      if (!name || !email) { alert('Por favor completa tu nombre y correo electrónico.'); return; }
+      const subject = encodeURIComponent('Consulta desde tu sitio web');
+      const body = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${msg}`);
+      window.location.href = `mailto:erinzonrosario@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
